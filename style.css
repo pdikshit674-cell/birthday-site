@@ -1,0 +1,514 @@
+/* ==========================================================================
+   Night Sky Birthday Wish — Multi-Screen Page-by-Page Styles (Mobile-First)
+   ========================================================================== */
+
+:root {
+  --bg-night: #080614;
+  --bg-deep: #130c29;
+  --accent-purple: #8e63d6;
+  --accent-pink: #df8db8;
+  --accent-gold: #f4cf83;
+  --accent-gold-soft: #fae4b4;
+  --text-primary: #f7f3fc;
+  --text-secondary: #d4c9e6;
+  --text-muted: #a699be;
+
+  --glass-bg: rgba(24, 16, 48, 0.56);
+  --glass-bg-strong: rgba(31, 21, 59, 0.68);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-border-gold: rgba(244, 207, 131, 0.3);
+  --glass-shadow: 0 20px 50px rgba(4, 2, 14, 0.55);
+
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-wish: "Dancing Script", cursive;
+  --font-body: "Poppins", system-ui, -apple-system, sans-serif;
+
+  --radius-lg: 24px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+  --card-max: 720px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--text-primary);
+  background-color: var(--bg-night);
+  background-image:
+    radial-gradient(circle at 15% 12%, rgba(142, 99, 214, 0.34), transparent 45%),
+    radial-gradient(circle at 85% 18%, rgba(223, 141, 184, 0.26), transparent 42%),
+    radial-gradient(circle at 50% 58%, rgba(244, 207, 131, 0.12), transparent 50%),
+    radial-gradient(circle at 80% 88%, rgba(142, 99, 214, 0.25), transparent 46%),
+    linear-gradient(165deg, #070512 0%, #150e2e 45%, #231438 75%, #0c091c 100%);
+  background-attachment: fixed;
+}
+
+/* Static subtle starfield backdrop */
+.sky-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, rgba(255, 245, 224, 0.7), transparent),
+    radial-gradient(1px 1px at 28% 34%, rgba(244, 207, 131, 0.6), transparent),
+    radial-gradient(1.5px 1.5px at 44% 12%, rgba(255, 255, 255, 0.65), transparent),
+    radial-gradient(1px 1px at 67% 22%, rgba(223, 141, 184, 0.65), transparent),
+    radial-gradient(1.5px 1.5px at 84% 14%, rgba(250, 228, 180, 0.75), transparent),
+    radial-gradient(1px 1px at 91% 42%, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(1.5px 1.5px at 19% 68%, rgba(244, 207, 131, 0.55), transparent),
+    radial-gradient(1px 1px at 56% 74%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1.5px 1.5px at 76% 82%, rgba(223, 141, 184, 0.55), transparent),
+    radial-gradient(1px 1px at 36% 88%, rgba(255, 245, 224, 0.6), transparent);
+}
+
+#tsparticles,
+#tsparticles-stars,
+#tsparticles-float {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Full-Screen Stage & Pages */
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  padding: 1rem;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.screen.is-active {
+  display: flex;
+}
+
+/* Glassmorphism Surface */
+.glass-card {
+  width: 100%;
+  max-width: var(--card-max);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(142, 99, 214, 0.08) 45%,
+    rgba(223, 141, 184, 0.06) 100%
+  ), var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    var(--glass-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+/* Typography Helpers */
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+p {
+  margin: 0;
+}
+
+.eyebrow,
+.section-label {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+.wish-text {
+  font-family: var(--font-wish);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--accent-gold-soft);
+}
+
+/* ==========================================================================
+   Page 1: Hero
+   ========================================================================== */
+.hero-card {
+  padding: 2.25rem 1.35rem;
+  text-align: center;
+  border-color: var(--glass-border-gold);
+  background: linear-gradient(
+    155deg,
+    rgba(142, 99, 214, 0.2) 0%,
+    rgba(223, 141, 184, 0.14) 50%,
+    rgba(244, 207, 131, 0.12) 100%
+  ), var(--glass-bg-strong);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.hero-title {
+  font-size: clamp(1.9rem, 6.5vw, 3.1rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+}
+
+.hero-name {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: clamp(2.65rem, 11vw, 5rem);
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.08;
+  color: var(--accent-gold);
+  word-break: break-word;
+}
+
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .hero-name {
+    background: linear-gradient(
+      120deg,
+      #fae4b4 0%,
+      #f4cf83 35%,
+      #f2a7c8 70%,
+      #c6a4f7 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.hero-wish {
+  max-width: 32rem;
+  font-size: clamp(1.35rem, 4.2vw, 1.9rem);
+}
+
+/* ==========================================================================
+   Pages 2 & 4: Message Cards
+   ========================================================================== */
+.content-card {
+  padding: 2rem 1.35rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.section-title {
+  font-size: clamp(1.55rem, 4.8vw, 2.25rem);
+}
+
+.message-body {
+  width: 100%;
+  max-width: 34rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  color: var(--text-secondary);
+  font-size: clamp(0.95rem, 2.6vw, 1.05rem);
+}
+
+.final-card {
+  border-color: var(--glass-border-gold);
+}
+
+.final-body {
+  max-width: 34rem;
+  font-size: clamp(0.95rem, 2.6vw, 1.05rem);
+  color: var(--text-secondary);
+}
+
+.signature {
+  margin-top: 0.25rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.signature-name {
+  font-family: var(--font-wish);
+  font-size: 1.65rem;
+  color: var(--accent-pink);
+  margin-left: 0.25rem;
+}
+
+/* ==========================================================================
+   Page 3: Photo Carousel (One Placeholder at a Time)
+   ========================================================================== */
+.gallery-card {
+  padding: 1.5rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.section-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.carousel {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    "viewport viewport viewport"
+    "prev counter next";
+  align-items: center;
+  justify-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.carousel-viewport {
+  grid-area: viewport;
+  width: 100%;
+  max-width: 440px;
+}
+
+.photo-slide {
+  margin: 0;
+  display: none;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.photo-slide.is-active {
+  display: flex;
+}
+
+.photo-placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 40dvh;
+  border-radius: var(--radius-sm);
+  border: 1.5px dashed rgba(244, 207, 131, 0.42);
+  background: linear-gradient(
+    135deg,
+    rgba(142, 99, 214, 0.22) 0%,
+    rgba(223, 141, 184, 0.16) 55%,
+    rgba(244, 207, 131, 0.12) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 1rem;
+  text-align: center;
+}
+
+.placeholder-index {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-style: italic;
+  color: var(--accent-gold);
+}
+
+.placeholder-text {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.photo-caption {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.arrow-prev {
+  grid-area: prev;
+  justify-self: end;
+}
+
+.arrow-next {
+  grid-area: next;
+  justify-self: start;
+}
+
+.slide-counter {
+  grid-area: counter;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.arrow-btn {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border-gold);
+  background: rgba(31, 21, 59, 0.72);
+  color: var(--accent-gold-soft);
+  font-size: 1.1rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.arrow-btn:hover {
+  background: rgba(142, 99, 214, 0.34);
+  border-color: var(--accent-gold);
+}
+
+.arrow-btn:active {
+  transform: scale(0.95);
+}
+
+/* ==========================================================================
+   Navigation Buttons
+   ========================================================================== */
+.card-actions {
+  margin-top: 0.35rem;
+  display: flex;
+  justify-content: center;
+}
+
+.nav-btn {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--text-primary);
+  padding: 0.8rem 1.9rem;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border-gold);
+  background: linear-gradient(
+    135deg,
+    rgba(142, 99, 214, 0.38) 0%,
+    rgba(223, 141, 184, 0.28) 55%,
+    rgba(244, 207, 131, 0.24) 100%
+  );
+  box-shadow:
+    0 10px 26px rgba(6, 3, 18, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nav-btn:hover {
+  border-color: var(--accent-gold);
+  box-shadow:
+    0 12px 30px rgba(244, 207, 131, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+.nav-btn:active {
+  transform: translateY(0);
+}
+
+.nav-btn:focus-visible,
+.arrow-btn:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Mobile-First)
+   ========================================================================== */
+@media (min-width: 520px) {
+  .carousel {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "prev viewport next"
+      ". counter .";
+    gap: 0.75rem 1rem;
+  }
+
+  .arrow-prev {
+    justify-self: center;
+  }
+
+  .arrow-next {
+    justify-self: center;
+  }
+}
+
+@media (min-width: 640px) {
+  .screen {
+    padding: 1.75rem;
+  }
+
+  .glass-card {
+    max-height: calc(100dvh - 3.5rem);
+  }
+
+  .hero-card {
+    padding: 3.25rem 2.5rem;
+  }
+
+  .content-card {
+    padding: 2.75rem 2.5rem;
+  }
+
+  .gallery-card {
+    padding: 2.25rem 2rem;
+  }
+
+  .arrow-btn {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+@media (min-width: 960px) {
+  .hero-card {
+    padding: 4rem 3.25rem;
+  }
+
+  .content-card {
+    padding: 3.25rem 3rem;
+  }
+}
